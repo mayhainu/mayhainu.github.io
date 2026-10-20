@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mayhainu Marma — Portfolio</title>
+<meta name="author" content="Mehai">
+<meta name="description" content="Official website of Mayhainu Marma (Mehai), dancer, model and artist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--blush:#f4e8ea;--paper:#fbf4f2;--ink:#3a0f22;--rose:#a63a5f;--petal:#ebc3cf;--gold:#a97b50;
+--serif:"Bodoni Moda","Didot",Georgia,serif;--sans:"Jost",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px;overflow-x:hidden}
+body{background:var(--blush);color:var(--ink);font:300 1.08rem/1.75 var(--sans);width:100%}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--rose);outline-offset:4px}
+.glow{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.glow i{position:absolute;border-radius:50%;filter:blur(80px);animation:drift 24s ease-in-out infinite alternate}
+.glow i:nth-child(1){width:55vmax;height:55vmax;background:#efc8d3;top:-18vmax;right:-14vmax;opacity:.7}
+.glow i:nth-child(2){width:40vmax;height:40vmax;background:#f2d9c4;bottom:-14vmax;left:-12vmax;opacity:.6;animation-duration:32s}
+@keyframes drift{to{transform:translate(-8vmax,6vmax) scale(1.15)}}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:1.6rem;align-items:center;padding:.9rem 1.4rem;overflow-x:auto;white-space:nowrap;background:rgba(244,232,234,.85);backdrop-filter:blur(10px);font-size:.95rem;scrollbar-width:none}
+nav b{margin-right:auto;font:italic 500 1.4rem var(--serif)}
+nav a{text-decoration:none;transition:color .25s}
+nav a:hover{color:var(--rose)}
+.hero{min-height:100svh;display:grid;align-items:center;gap:2.2rem;padding:2.5rem max(1.4rem,calc((100% - 1080px)/2)) 4rem;position:relative;overflow:hidden}
+@media(min-width:800px){.hero{grid-template-columns:1.25fr .75fr}}
+.hero>div{position:relative;z-index:1}
+.ribbon{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.ribbon path{fill:none;stroke-width:1.3;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 4.5s cubic-bezier(.5,0,.2,1) .4s forwards}
+.ribbon path:nth-child(1){stroke:var(--rose)}
+.ribbon path:nth-child(2){stroke:var(--gold);animation-delay:.9s}
+@keyframes draw{to{stroke-dashoffset:0}}
+h1{font:italic 400 clamp(4.2rem,24vw,9.5rem)/.95 var(--serif);letter-spacing:-.02em}
+.line{display:block;overflow:hidden;padding:0 .12em .16em 0}
+.split span{display:inline-block;transform:translateY(110%);animation:rise 1.1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*90ms + .2s)}
+@keyframes rise{to{transform:none}}
+.roles{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;margin-top:1.2rem;color:var(--rose);font-weight:400;opacity:0;animation:fade 1s 1.2s forwards}
+.pills{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem;opacity:0;animation:fade 1s 1.5s forwards}
+.pills a{padding:.4rem 1.1rem;border:1px solid var(--ink);border-radius:99px;font-size:.9rem;text-decoration:none;transition:.3s}
+.pills a:hover{background:var(--ink);color:var(--blush)}
+@keyframes fade{to{opacity:1}}
+.frame{position:relative;width:min(58%,260px);margin:0 auto}
+.frame img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px;box-shadow:0 30px 60px -30px rgba(58,15,34,.5)}
+.frame::after{content:"";position:absolute;inset:-12px;border:1px solid var(--gold);border-radius:999px;animation:breathe 6s ease-in-out infinite;pointer-events:none}
+@keyframes breathe{50%{transform:scale(1.035);opacity:.35}}
+.sec{padding:4.5rem 1.4rem;max-width:1080px;margin:auto}
+h2{font:italic 400 clamp(2rem,6vw,3.2rem)/1.15 var(--serif);margin-bottom:1.4rem}
+.sec p{max-width:60ch;margin-bottom:1rem}
+.band{background:var(--ink);color:var(--petal);overflow:hidden}
+.band div{display:flex;gap:3rem;width:max-content;padding:1.3rem 0;animation:scroll 45s linear infinite;font:italic 400 clamp(1.3rem,3.5vw,1.9rem) var(--serif)}
+.band:hover div{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.craft{position:relative;display:grid;gap:.4rem;padding:1.7rem .4rem;border-top:1px solid rgba(58,15,34,.22);isolation:isolate}
+.craft::before{content:"";position:absolute;inset:0;background:var(--petal);opacity:.55;transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.craft:hover::before{transform:scaleX(1)}
+.craft h3{font:italic 400 clamp(1.7rem,5vw,2.3rem)/1.2 var(--serif);transition:transform .4s,color .4s}
+.craft:hover h3{transform:translateX(.6rem);color:var(--rose)}
+.craft p{margin:0}
+@media(min-width:800px){.craft{grid-template-columns:.8fr 2fr;gap:2rem;align-items:center}}
+.pull{font:italic 400 clamp(1.3rem,3.8vw,2rem)/1.5 var(--serif);max-width:34ch}
+.mail{display:inline-block;margin-top:.4rem;font:italic 400 clamp(1.3rem,5.2vw,2.3rem) var(--serif);text-decoration:none;border-bottom:1px solid var(--rose);transition:color .3s;word-break:break-all}
+.mail:hover{color:var(--rose)}
+footer{padding:2rem 1.4rem 3rem;text-align:center;font-size:.85rem}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
+.split span{transform:none}.roles,.pills{opacity:1}.ribbon path{stroke-dashoffset:0}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><i></i><i></i></div>
+<nav>
+<b>Mehai</b>
+<a href="#about">About</a><a href="#craft">Craft</a><a href="#inspiration">Inspiration</a><a href="#contact">Contact</a>
+</nav>
+
+<header class="hero">
+<svg class="ribbon" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+<path pathLength="1" d="M-50 900C250 950 300 600 520 560S800 420 1050 120"/>
+<path pathLength="1" d="M-50 780C200 840 360 500 560 470S860 300 1050 60"/>
+</svg>
+<div>
+<h1 aria-label="Mehai"><span class="line split">Mehai</span></h1>
+<p class="roles"><span>Dancer</span><span>Model</span><span>Fashion Enthusiast</span><span>Artist</span></p>
+<div class="pills">
+<a href="https://facebook.com/Mayhai">Facebook</a>
+<a href="https://instagram.com/mayhai_">Instagram</a>
+<a href="https://tiktok.com/@mayhainu0">TikTok</a>
+</div>
+</div>
+<div class="frame"><img src="IMG_1029.jpeg" alt="Mayhainu Marma (Mehai)"></div>
+</header>
+
+<section id="about" class="sec rv">
+<h2>About Mayhainu</h2>
+<p>Born on 28 May 2007 in Bangladesh, Mayhainu Marma lives in Dhaka and studies at Bangladesh Open University.</p>
+<p>Known as Mehai in the digital world, she is building a career as a dancer and model. Art and creativity run through everything she does.</p>
+</section>
+
+<div class="band" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="craft" class="sec">
+<h2 class="rv">Passions &amp; talents</h2>
+<div class="craft rv"><h3>Dance</h3><p>Highly popular on TikTok and Instagram, she expresses herself through graceful, energetic movement.</p></div>
+<div class="craft rv"><h3>Fashion design</h3><p>A sharp aesthetic sense and real fashion intelligence. She knows how to style a complete outfit.</p></div>
+<div class="craft rv" style="border-bottom:1px solid rgba(58,15,34,.22)"><h3>Fine art</h3><p>Skilled at creating beautiful, meaningful artworks on canvas.</p></div>
+</section>
+
+<section id="inspiration" class="sec rv">
+<h2>Inspiration &amp; dreams</h2>
+<p class="pull">Her dance videos have built a dedicated fan base on TikTok, where her smile and polished performances keep finding new audiences.</p>
+<p style="margin-top:1.2rem">Her biggest inspiration is Jennie Kim, the South Korean singer and rapper. Drawing on Jennie’s fierce yet playful energy, Mehai keeps growing in fashion, art and dance.</p>
+</section>
+
+<section id="contact" class="sec rv" style="text-align:center">
+<h2>Say hello</h2>
+<p style="margin-inline:auto">For collaborations, dance projects or art inquiries.</p>
+<a class="mail" href="mailto:mehainu1234@gmail.com">mehainu1234@gmail.com</a>
+</section>
+<footer>© 2026 Mehai</footer>
+
+<script>
+document.querySelectorAll(".split").forEach(function(el){
+  var n=0;
+  el.innerHTML=[...el.textContent].map(function(c){return '<span style="--i:'+(n++)+'">'+c+'</span>'}).join("");
+});
+var w=["Dedicated TikTok fanbase","Aesthetic fashion modeling","Expressive dance covers","Beautiful canvas art"];
+document.getElementById("mq").innerHTML=w.concat(w,w,w).map(function(t){return "<span>"+t+"</span>"}).join("");
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>
